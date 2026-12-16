@@ -125,7 +125,7 @@ export function WaitlistForm() {
                         className="rounded border-white/20 bg-card text-accent focus:ring-accent"
                         disabled={status === 'submitting'}
                       />
-                      <span className="text-sm leading-relaxed">
+                      <span className="text-base leading-relaxed">
                         I agree to be contacted about Mesob AI. No spam,
                         unsubscribe anytime.
                       </span>

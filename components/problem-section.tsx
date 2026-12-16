@@ -41,8 +41,8 @@ export function ProblemSection() {
                   <span className="text-muted-foreground text-sm font-mono">
                     0{i + 1}
                   </span>
-                  <h3 className="text-lg font-semibold">{p.title}</h3>
-                  <p className="text-sm text-muted-foreground">{p.body}</p>
+                  <h3 className="text-xl font-bold">{p.title}</h3>
+                  <p className="text-base text-muted-foreground">{p.body}</p>
                 </div>
               ))}
             </div>

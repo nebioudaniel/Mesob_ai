@@ -46,8 +46,8 @@ export function StepsSection() {
                   </div>
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-2">
+                  <h3 className="text-xl font-bold">{step.title}</h3>
+                  <p className="text-base text-muted-foreground mt-2">
                     {step.body}
                   </p>
                 </div>

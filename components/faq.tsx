@@ -30,7 +30,7 @@ export function FAQ() {
         <div className="space-y-2">
           {faqs.map(({ q, a }, i) => (
             <details key={i} className="card">
-              <summary className="list-none flex items-center justify-between cursor-pointer font-medium select-none">
+              <summary className="list-none flex items-center justify-between cursor-pointer text-lg font-semibold select-none">
                 {q}
                 <span
                   className="text-muted-foreground/50 transition-transform"
@@ -39,7 +39,7 @@ export function FAQ() {
                   ▾
                 </span>
               </summary>
-              <p className="text-sm text-muted-foreground mt-4">{a}</p>
+              <p className="text-base text-muted-foreground mt-4">{a}</p>
             </details>
           ))}
         </div>

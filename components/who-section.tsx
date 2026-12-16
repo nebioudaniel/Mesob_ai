@@ -18,7 +18,7 @@ export function WhoSection() {
         <div className="grid md:grid-cols-4 gap-6">
           {audiences.map((a, i) => (
             <div key={i} className="card">
-              <h3 className="font-semibold">{a}</h3>
+              <h3 className="text-lg font-bold">{a}</h3>
             </div>
           ))}
         </div>
