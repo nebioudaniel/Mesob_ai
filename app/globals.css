@@ -3,46 +3,70 @@
 @tailwind utilities;
 
 /*
-  Mesob AI design system.
+  Mesob AI design system — black & green, dark + white mode.
   All colors live here as CSS variables in one place.
-  Dark palette by default, with ONE chromatic accent (violet).
 */
 
 @layer base {
   :root {
-    --background: 17 15 21;
-    --foreground: 240 241 247;
+    /* Dark mode (default) — black & green */
+    --background: 0 0 0;
+    --foreground: 255 255 255;
 
-    --card: 26 24 30;
-    --card-foreground: 240 241 247;
+    --card: 15 15 15;
+    --card-foreground: 255 255 255;
 
-    --popover: 26 24 30;
-    --popover-foreground: 240 241 247;
+    --popover: 15 15 15;
+    --popover-foreground: 255 255 255;
 
-    --primary: 240 241 247;
-    --primary-foreground: 17 15 21;
+    --primary: 255 255 255;
+    --primary-foreground: 0 0 0;
 
     --secondary: 255 255 255 / 0.10;
-    --secondary-foreground: 240 241 247;
+    --secondary-foreground: 255 255 255;
 
-    --muted: 34 31 39;
+    --muted: 255 255 255 / 0.10;
     --muted-foreground: 160 156 166;
 
-    --accent: 139 92 246;
-    --accent-foreground: 255 255 255;
+    --accent: 34 197 94;
+    --accent-foreground: 0 0 0;
 
     --destructive: 239 68 68;
     --destructive-foreground: 255 255 255;
 
     --border: 255 255 255 / 0.10;
     --input: 255 255 255 / 0.10;
-    --ring: 139 92 246 / 0.5;
+    --ring: 34 197 94 / 0.5;
 
     --radius: 0.75rem;
   }
 
-  .dark {
-    /* same values as :root — dark mode is the default; kept for convention */
+  /* White (light) mode */
+  .light {
+    --background: 255 255 255;
+    --foreground: 0 0 0;
+
+    --card: 245 245 245;
+    --card-foreground: 0 0 0;
+
+    --popover: 255 255 255;
+    --popover-foreground: 0 0 0;
+
+    --primary: 0 0 0;
+    --primary-foreground: 255 255 255;
+
+    --secondary: 0 0 0 / 0.08;
+    --secondary-foreground: 0 0 0;
+
+    --muted: 0 0 0 / 0.06;
+    --muted-foreground: 60 60 60;
+
+    --accent: 34 197 94;
+    --accent-foreground: 0 0 0;
+
+    --border: 0 0 0 / 0.10;
+    --input: 0 0 0 / 0.10;
+    --ring: 34 197 94 / 0.5;
   }
 
   * {
@@ -57,6 +81,7 @@
     font-feature-settings: normal;
     line-height: 1.5;
     margin: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   html {
@@ -64,13 +89,17 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Subtle grain background, no image file: an inline SVG noise tile. */
+  /* Subtle grain background (dark mode only) */
   .bg-grain {
     position: fixed;
     inset: 0;
     z-index: -1;
     opacity: 0.35;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .light .bg-grain {
+    opacity: 0.15;
   }
 
   /* Reduced motion: turn animations off or simplify. */
@@ -119,7 +148,7 @@
     border-radius: var(--radius);
     background: hsl(var(--card));
     padding: 1.5rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.3s ease;
   }
 
   .card:hover {
@@ -139,7 +168,7 @@
     padding: 0.9rem 1.75rem;
     line-height: 1;
     cursor: pointer;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
     text-decoration: none;
   }
 
@@ -155,7 +184,7 @@
   }
 
   .btn-accent:hover {
-    filter: brightness(0.92);
+    filter: brightness(0.9);
   }
 
   .btn-outline {
@@ -169,6 +198,25 @@
     background-color: hsl(var(--secondary));
   }
 
+  .btn-ghost {
+    background: transparent;
+    color: hsl(var(--foreground));
+    border: none;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-ghost:hover {
+    background-color: hsl(var(--secondary));
+  }
+
+  .btn-ghost:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
   .input {
     width: 100%;
     border: 1px solid hsl(var(--input));
@@ -177,7 +225,7 @@
     color: hsl(var(--foreground));
     padding: 0.8rem 1rem;
     font-size: 1rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
     box-sizing: border-box;
   }
 
@@ -280,6 +328,21 @@
   }
 }
 
+/* Status strip dots */
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--muted-foreground));
+}
+
+.dot--live {
+  background: hsl(var(--accent));
+  box-shadow: 0 0 0 4px hsl(var(--accent) / 0.35);
+  animation: pulse-soft 2.5s ease-in-out infinite;
+}
+
 /* Mesob diagram animations */
 .machine {
   animation: machine-in 0.7s ease-out both;
@@ -318,19 +381,4 @@
   to {
     transform: scaleY(1);
   }
-}
-
-/* Status strip dots */
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: hsl(var(--muted-foreground));
-}
-
-.dot--live {
-  background: hsl(var(--accent));
-  box-shadow: 0 0 0 4px hsl(var(--accent) / 0.25);
-  animation: pulse-soft 2.5s ease-in-out infinite;
 }
