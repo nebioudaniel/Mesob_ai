@@ -5,7 +5,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-background/90 backdrop-blur-md">
-      <div className="container flex items-center justify-between h-16">
+      <div className="container flex items-center justify-between h-14">
         <Link href="/" className="flex items-center gap-2" aria-label="Mesob AI home">
           <Logo />
         </Link>

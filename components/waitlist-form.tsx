@@ -53,12 +53,13 @@ export function WaitlistForm() {
   }, [])
 
   return (
-    <section id="waitlist" className="section">
+    <section id="waitlist" className="section section--tight">
       <div className="container">
-        <div className="lg:grid lg:grid-cols-2 lg:gap-12 items-start">
+        <div className="lg:grid lg:grid-cols-2 lg:gap-14 items-start">
           <div className="lg:w-1/2">
-            <h2 className="heading-2">Join the waitlist</h2>
-            <p className="lead mb-6">
+            <span className="section-label block mb-1">06</span>
+            <h2 className="heading-2 mb-4">Join the waitlist</h2>
+            <p className="lead mb-8">
               Early access is starting small. We will email you when you can
               install the agent. No spam, and you can unsubscribe anytime.
             </p>
@@ -66,7 +67,7 @@ export function WaitlistForm() {
           <div className="lg:w-1/2">
             <form
               onSubmit={handleSubmit}
-              className="space-y-5"
+              className="space-y-6"
               noValidate
             >
               {status === 'error' && error && (

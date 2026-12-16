@@ -25,26 +25,31 @@ const steps = [
 
 export function StepsSection() {
   return (
-    <section className="section" id="how-it-works">
+    <section className="section section--tight" id="how-it-works">
       <div className="container">
-        <div className="flex flex-col lg:flex-row gap-12 items-start">
-          <div className="lg:w-1/3 shrink-0">
+        <div className="grid lg:grid-cols-12 gap-14">
+          <div className="lg:col-span-4 shrink-0">
+            <span className="section-label">02</span>
             <h2 className="heading-2">How it works</h2>
-            <p className="lead mb-6">
+            <p className="lead mb-8">
               Pool several PCs so they can run one model together. No cloud
               account required.
             </p>
             <MachinesDiagram />
           </div>
-          <div className="flex-1 space-y-5">
+          <div className="lg:col-span-8 space-y-7">
             {steps.map((step, i) => (
-              <div key={i} className="flex gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-card text-accent font-mono font-bold text-sm">
-                  0{i + 1}
-                </span>
+              <div key={i} className="flex gap-4">
+                <div className="flex shrink-0 items-center">
+                  <div className="section-number">
+                    0{i + 1}
+                  </div>
+                </div>
                 <div>
                   <h3 className="text-lg font-semibold">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">{step.body}</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    {step.body}
+                  </p>
                 </div>
               </div>
             ))}

@@ -53,7 +53,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="icon" href="/brand/logo.png" />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
+      <body className={`${inter.variable} font-sans antialiased`}>
+        <div className="bg-grid" aria-hidden="true" />
+        {children}
+      </body>
     </html>
   )
 }

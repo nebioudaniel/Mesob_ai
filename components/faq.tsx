@@ -23,16 +23,23 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="section border-t border-white/5" id="faq">
+    <section className="section section--tight border-t border-white/5" id="faq">
       <div className="container">
-        <h2 className="heading-2">FAQ</h2>
-        <div className="space-y-3">
+        <span className="section-label block mb-1">05</span>
+        <h2 className="heading-2 mb-8">FAQ</h2>
+        <div className="space-y-2">
           {faqs.map(({ q, a }, i) => (
             <details key={i} className="card">
               <summary className="list-none flex items-center justify-between cursor-pointer font-medium select-none">
                 {q}
+                <span
+                  className="text-muted-foreground/50 transition-transform"
+                  style={{ transform: 'rotate(0deg)' }}
+                >
+                  ▾
+                </span>
               </summary>
-              <p className="text-sm text-muted-foreground mt-3">{a}</p>
+              <p className="text-sm text-muted-foreground mt-4">{a}</p>
             </details>
           ))}
         </div>

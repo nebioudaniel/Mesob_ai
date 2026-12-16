@@ -21,14 +21,21 @@ testimonials. Nothing here overstates what the software does.
 
 ## Brand
 
-- **Colors:** black & green, defined as CSS variables in one place:
-  `app/globals.css` (`:root` for dark mode, `.light` for white mode).
+- **Colors:** black & green (#22c55e accent), defined as CSS variables in one
+  place: `app/globals.css` (`:root` for dark mode, `.light` for white mode).
 - **Dark / white mode:** toggle in the header; choice is saved in
   `localStorage` and persists across reloads. Falls back to system preference.
 - **Logo:** `public/brand/logo.png` is the real brand mark you provided.
-  Falls back to a text wordmark if the image fails to load.
 - **Favicon:** `public/favicon.svg` is a placeholder "M" mark. Replace it when
   you have the real mark.
+
+## Design direction
+
+Premium editorial aesthetic for an AI research & engineering organization:
+oversized hero typography, minimal navigation, subtle technical grid
+background, thin borders, generous whitespace, monospace section labels and
+numbering, smooth transitions. No excessive gradients, glowing effects, or
+decorative animations.
 
 ## How to run
 
