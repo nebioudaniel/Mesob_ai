@@ -461,6 +461,11 @@
   transform-style: preserve-3d;
 }
 
+.flap-space {
+  display: inline-block;
+  width: 0.26em;
+}
+
 .flap-half {
   position: absolute;
   left: 0;

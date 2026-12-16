@@ -9,22 +9,28 @@ import { WhoSection } from '@/components/who-section'
 import { FAQ } from '@/components/faq'
 import { StatusStrip } from '@/components/status-strip'
 import { WaitlistForm } from '@/components/waitlist-form'
+import { SideNav } from '@/components/side-nav'
+import { RevealOnScroll } from '@/components/reveal-on-scroll'
 
 export default function Home() {
   return (
     <main className="relative">
+      <SideNav />
       <Header />
-      <StatusStrip />
-      <Hero />
-      <ProblemSection />
-      <CursorSpotlight>
-        <StepsSection />
-      </CursorSpotlight>
-      <WorksSection />
-      <WhoSection />
-      <FAQ />
-      <WaitlistForm />
-      <Footer />
+      <div className="md:pl-20">
+        <Hero />
+        <StatusStrip />
+        <ProblemSection />
+        <CursorSpotlight>
+          <StepsSection />
+        </CursorSpotlight>
+        <WorksSection />
+        <WhoSection />
+        <FAQ />
+        <WaitlistForm />
+        <Footer />
+      </div>
+      <RevealOnScroll />
     </main>
   )
 }

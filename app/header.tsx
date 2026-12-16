@@ -1,29 +1,33 @@
 import Link from 'next/link'
-import { Logo } from '@/components/logo'
+import Image from 'next/image'
 import { ThemeToggle } from '@/components/theme-toggle'
 
+/*
+  Compact top bar shown below md, where the fixed side rail is hidden.
+*/
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-white/5 bg-background/90 backdrop-blur-md">
-      <div className="container flex items-center justify-between h-14">
-        <Link href="/" className="flex items-center gap-2" aria-label="Mesob AI home">
-          <Logo />
+    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md md:hidden">
+      <div className="shell flex h-14 items-center justify-between">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Mesob AI home">
+          <Image
+            src="/brand/logo.png"
+            alt="Mesob AI"
+            width={24}
+            height={24}
+            className="block"
+          />
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em]">
+            Mesob AI
+          </span>
         </Link>
-        <nav className="hidden md:flex items-center gap-6 text-sm">
-          <Link href="#how-it-works" className="text-muted-foreground hover:text-accent transition-colors">
-            How it works
-          </Link>
-          <Link href="#waitlist" className="text-muted-foreground hover:text-accent transition-colors">
-            Waitlist
-          </Link>
-          <Link href="/privacy" className="text-muted-foreground hover:text-accent transition-colors">
-            Privacy
-          </Link>
-        </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1">
           <ThemeToggle />
-          <a href="#waitlist" className="btn btn-outline hidden sm:block">
-            Join the waitlist
+          <a
+            href="#waitlist"
+            className="border border-accent bg-accent px-3 py-2 font-mono text-[9px] uppercase tracking-[0.2em] text-accent-foreground"
+          >
+            Join
           </a>
         </div>
       </div>

@@ -1,82 +1,103 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+
+const CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
 
 export interface SplitFlapProps {
-  words: string[]
+  text: string
   className?: string
-  intervalMs?: number
+  /** Milliseconds between each character flipping in. */
+  stagger?: number
 }
 
 /*
-  Split-flap (Solari board) headline, built with plain CSS 3D flips — no
-  animation library. Each character slot has a front face (current char) and a
-  back face (next char). On change the front rotates away and the back rotates
-  into view, staggered per character. Honors prefers-reduced-motion: flips are
-  disabled and words switch instantly.
+  Split-flap (Solari board) headline built from plain CSS 3D flips.
+  Characters flip in on mount and re-flip on hover. Honors
+  prefers-reduced-motion: the target text is shown immediately.
 */
-export function SplitFlap({ words, className, intervalMs = 4000 }: SplitFlapProps) {
-  const [current, setCurrent] = useState(words[0] ?? '')
-  const [next, setNext] = useState<string | null>(null)
-  const [flipping, setFlipping] = useState(false)
-  const indexRef = useRef(0)
-  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
-  const wordsRef = useRef(words)
-
-  /* Keep the ref in sync so flip always reads the latest words. */
-  wordsRef.current = words
-
-  const reducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-  const flip = useCallback(() => {
-    if (flipping || wordsRef.current.length < 2) return
-    indexRef.current = (indexRef.current + 1) % wordsRef.current.length
-    const upcoming = wordsRef.current[indexRef.current]
-    setNext(upcoming)
-    setFlipping(true)
-  }, [flipping])
+export function SplitFlap({ text, className = '', stagger = 45 }: SplitFlapProps) {
+  const chars = useMemo(() => text.split(''), [text])
+  const [run, setRun] = useState(0)
+  const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
-    if (reducedMotion || words.length < 2) return
-    intervalRef.current = setInterval(flip, intervalMs)
-    return () => clearInterval(intervalRef.current)
-  }, [words.length, intervalMs, reducedMotion, flip])
-
-  useEffect(() => {
-    if (!flipping || !next) return
-    const handle = setTimeout(() => {
-      setCurrent(next)
-      setNext(null)
-      setFlipping(false)
-    }, 220)
-    return () => clearTimeout(handle)
-  }, [flipping, next])
-
-  const slots = Math.max(current.length, next ? next.length : 0, 1)
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  }, [])
 
   return (
-    <div className={`flex items-center gap-3 ${className ?? ''}`} aria-label={current}>
-      {[...Array(slots)].map((_, i) => {
-        const cur = current[i] ?? ''
-        const nxt = next ? (next[i] ?? '') : ''
-        const showFlap = flipping && Boolean(next)
-        return (
-          <div
-            key={i}
-            className={`flap-slot ${showFlap ? 'flap-slot--flipping' : ''}`}
-            style={{ minWidth: '0.75em' }}
-          >
-            <div className="flap-char flap-char--front" aria-hidden={true}>
-              {cur || '\u00A0'}
-            </div>
-            <div className="flap-char flap-char--back" aria-hidden={true}>
-              {nxt || '\u00A0'}
-            </div>
-          </div>
+    <div
+      className={`flap-board display ${className}`}
+      role="img"
+      aria-label={text}
+      onMouseEnter={() => setRun((n) => n + 1)}
+    >
+      {chars.map((char, index) =>
+        char === ' ' ? (
+          <span key={index} className="flap-space" aria-hidden="true" />
+        ) : (
+          <FlapChar
+            key={index}
+            char={char}
+            index={index}
+            run={run}
+            stagger={stagger}
+            reduced={reduced}
+          />
         )
-      })}
+      )}
     </div>
+  )
+}
+
+function FlapChar({
+  char,
+  index,
+  run,
+  stagger,
+  reduced,
+}: {
+  char: string
+  index: number
+  run: number
+  stagger: number
+  reduced: boolean
+}) {
+  const [shown, setShown] = useState(char)
+  const [flipping, setFlipping] = useState(false)
+
+  useEffect(() => {
+    if (reduced) {
+      setShown(char)
+      setFlipping(false)
+      return
+    }
+
+    let settleTimer: ReturnType<typeof setTimeout> | undefined
+    setFlipping(true)
+
+    const startTimer = setTimeout(() => {
+      setShown(char)
+      settleTimer = setTimeout(() => setFlipping(false), 200)
+    }, index * stagger)
+
+    return () => {
+      clearTimeout(startTimer)
+      if (settleTimer) clearTimeout(settleTimer)
+    }
+  }, [run, char, index, stagger, reduced])
+
+  return (
+    <span
+      className={`flap-slot ${flipping ? 'is-flipping' : ''}`}
+      aria-hidden="true"
+    >
+      <span className="flap-half flap-half--top">
+        <span>{shown}</span>
+      </span>
+      <span className="flap-half flap-half--bottom">
+        <span>{shown}</span>
+      </span>
+    </span>
   )
 }

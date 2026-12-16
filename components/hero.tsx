@@ -1,77 +1,84 @@
 'use client'
 
-import Link from 'next/link'
+import { ScrambleText } from '@/components/scramble-text'
 import { SplitFlap } from '@/components/split-flap'
 
 export function Hero() {
   return (
     <section
-      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-center section--tight"
       id="hero"
+      className="relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-between overflow-hidden md:min-h-screen"
     >
-      <div className="container w-full">
-        <div className="grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <div className="flex items-center gap-2 mb-8">
-              <span className="dot dot--live" aria-hidden="true" />
-              <span className="text-xs font-semibold text-muted-foreground tracking-widest uppercase">
-                Early access, in development
-              </span>
-            </div>
-            <h1 className="font-extrabold tracking-tighter leading-[0.9] mb-8">
-              <SplitFlap
-                words={['private', 'local', 'pooled']}
-                className="block text-[clamp(4.5rem,13vw,11rem)] mb-2"
-                intervalMs={4500}
-              />
-              <span className="block text-[clamp(2rem,5.5vw,4.5rem)] text-muted-foreground tracking-tight">
-                AI on the computers you already own.
-              </span>
-            </h1>
-            <p className="text-[clamp(1.15rem,1.8vw,1.6rem)] text-muted-foreground max-w-2xl mb-10 leading-relaxed">
-              No cloud, no subscription. Pooling several PCs so they can run
-              one model together is the goal.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <a href="#waitlist" className="btn btn-accent w-full sm:w-auto">
-                Join the waitlist
-              </a>
-              <Link href="#how-it-works" className="btn btn-outline w-full sm:w-auto">
-                How it works
-              </Link>
-            </div>
-          </div>
-          <div className="hidden lg:col-span-5 lg:block">
-            <div className="relative h-[520px] w-full flex items-end justify-center">
-              <svg
-                className="w-full h-full text-muted-foreground opacity-30"
-                viewBox="0 0 700 520"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <ellipse cx="350" cy="400" rx="300" ry="90" />
-                <path d="M90 290 L270 450" />
-                <path d="M430 290 L320 450" />
-                <path d="M210 200 L210 350" />
-                <path d="M490 210 L490 350" />
-                <rect x="180" y="190" width="60" height="160" rx="4" />
-                <rect x="460" y="200" width="60" height="150" rx="4" />
-                <rect x="330" y="150" width="40" height="280" rx="3" />
-              </svg>
-              <div className="absolute bottom-0 left-1/2 -translate-x-1/2 text-[0.65rem] text-muted-foreground tracking-widest uppercase mb-6">
-                shared table
-              </div>
-            </div>
-          </div>
+      {/* Vertical edge label */}
+      <div
+        className="pointer-events-none absolute left-8 top-1/2 hidden -translate-y-1/2 md:block"
+        aria-hidden="true"
+      >
+        <span
+          className="block whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.35em] text-muted-foreground"
+          style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+        >
+          Private compute / 001
+        </span>
+      </div>
+
+      <div className="shell flex flex-1 flex-col justify-center pb-10 pt-20 md:pt-16">
+        <div className="mb-7 flex items-center gap-3">
+          <span className="dot dot--live" aria-hidden="true" />
+          <span className="font-mono text-[9px] uppercase tracking-[0.32em] text-muted-foreground md:text-[10px]">
+            Early access — in development
+          </span>
+        </div>
+
+        <h1 className="max-w-full">
+          <SplitFlap
+            text="MESOB"
+            className="text-[clamp(4.6rem,17.5vw,14rem)] leading-none"
+          />
+          <span className="display mt-5 block max-w-5xl text-[clamp(1.35rem,3.4vw,2.9rem)] leading-[1.02] text-muted-foreground/80">
+            AI on the computers you already own.
+          </span>
+        </h1>
+
+        <p className="mono mt-9 max-w-md text-[0.82rem] leading-relaxed text-muted-foreground">
+          No cloud, no subscription. Pooling several PCs so they can run one
+          model together is the goal. Early access is starting small.
+        </p>
+
+        <div className="mt-11 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <a href="#waitlist" className="btn btn-accent group">
+            <ScrambleText text="JOIN THE WAITLIST" />
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:rotate-45"
+            >
+              <path d="M2 10 L10 2 M4 2 H10 V8" />
+            </svg>
+          </a>
+          <a
+            href="#how-it-works"
+            className="mono inline-flex items-center justify-center border border-transparent px-2 py-3 text-[0.68rem] uppercase tracking-[0.22em] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ScrambleText text="HOW IT WORKS" />
+          </a>
         </div>
       </div>
-      <div className="container w-full mt-12 hidden md:flex items-center gap-3 text-[0.65rem] uppercase tracking-widest text-muted-foreground" aria-hidden="true">
-        <span className="h-px w-10 bg-muted-foreground/40" />
-        Scroll
+
+      <div className="shell flex items-end justify-between gap-6 pb-7">
+        <div
+          className="hidden items-center gap-3 font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:flex"
+          aria-hidden="true"
+        >
+          <span className="h-px w-10 bg-muted-foreground/50" />
+          Scroll
+        </div>
+        <span className="tag">v.01 / early access</span>
       </div>
     </section>
   )
