@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useState } from 'react'
 
 /*
@@ -18,13 +19,14 @@ export function Logo() {
       aria-label="Mesob AI home"
     >
       {!imgFailed ? (
-        <img
+        <Image
           src="/brand/logo.png"
           alt="Mesob AI"
-          width="28"
-          height="28"
+          width={28}
+          height={28}
           onError={() => setImgFailed(true)}
           aria-hidden={true}
+          className="block"
         />
       ) : (
         <svg

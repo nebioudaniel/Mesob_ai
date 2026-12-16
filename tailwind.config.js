@@ -56,23 +56,23 @@ module.exports = {
           from: { height: 'var(--radix-accordion-content-height)' },
           to: { height: '0' },
         },
-        pulse-soft: {
+        'pulse-soft': {
           '0%, 100%': { opacity: '0.6' },
           '50%': { opacity: '1' },
         },
-        flap-in: {
+        'flap-in': {
           from: { transform: 'rotateX(180deg)' },
           to: { transform: 'rotateX(0deg)' },
         },
-        flap-out: {
+        'flap-out': {
           from: { transform: 'rotateX(0deg)' },
           to: { transform: 'rotateX(180deg)' },
         },
-        fade-in: {
+        'fade-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
         },
-        slide-up: {
+        'slide-up': {
           from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
