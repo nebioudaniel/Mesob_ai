@@ -21,13 +21,12 @@ testimonials. Nothing here overstates what the software does.
 
 ## Brand
 
-- **Colors and tagline:** taken from `BRAND.md` if you add one. Otherwise a
-  dark palette with one accent color, defined as CSS variables in one place:
-  `app/globals.css` (`:root` block).
-- **Logo:** `public/brand/logo.svg` is intended for the real mark. It is
-  missing, so a plain text wordmark stands in. This is explicitly a
-  placeholder — no logo was invented or imitated. Replace `components/logo.tsx`
-  and add `public/brand/logo.svg` when you have the real mark.
+- **Colors:** black & green, defined as CSS variables in one place:
+  `app/globals.css` (`:root` for dark mode, `.light` for white mode).
+- **Dark / white mode:** toggle in the header; choice is saved in
+  `localStorage` and persists across reloads. Falls back to system preference.
+- **Logo:** `public/brand/logo.png` is the real brand mark you provided.
+  Falls back to a text wordmark if the image fails to load.
 - **Favicon:** `public/favicon.svg` is a placeholder "M" mark. Replace it when
   you have the real mark.
 
