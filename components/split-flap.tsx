@@ -20,19 +20,23 @@ export function SplitFlap({ words, className, intervalMs = 4000 }: SplitFlapProp
   const [next, setNext] = useState<string | null>(null)
   const [flipping, setFlipping] = useState(false)
   const indexRef = useRef(0)
-  const intervalRef = useRef<ReturnType<typeof setInterval>>()
+  const intervalRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
+  const wordsRef = useRef(words)
+
+  /* Keep the ref in sync so flip always reads the latest words. */
+  wordsRef.current = words
 
   const reducedMotion =
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const flip = useCallback(() => {
-    if (flipping || words.length < 2) return
-    indexRef.current = (indexRef.current + 1) % words.length
-    const upcoming = words[indexRef.current]
+    if (flipping || wordsRef.current.length < 2) return
+    indexRef.current = (indexRef.current + 1) % wordsRef.current.length
+    const upcoming = wordsRef.current[indexRef.current]
     setNext(upcoming)
     setFlipping(true)
-  }, [words.length, flipping])
+  }, [flipping])
 
   useEffect(() => {
     if (reducedMotion || words.length < 2) return

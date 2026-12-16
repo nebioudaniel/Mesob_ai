@@ -23,7 +23,8 @@ export interface WaitlistStore {
 */
 export class FileWaitlistStore implements WaitlistStore {
   private readonly file: string
-  private lock = Promise.resolve()
+  private lock: Promise<{ added: boolean; duplicate: boolean }> =
+    Promise.resolve({ added: false, duplicate: false })
 
   constructor(file: string) {
     this.file = file
@@ -66,7 +67,7 @@ export class FileWaitlistStore implements WaitlistStore {
       if (exists) {
         return { added: false, duplicate: true }
       }
-      await write([...entries, entry])
+      await this.write([...entries, entry])
       return { added: true, duplicate: false }
     })
 

@@ -108,7 +108,7 @@ export function WaitlistForm() {
                     <textarea
                       id="purpose"
                       name="purpose"
-                      rows="3"
+                      rows={3}
                       className="input"
                       placeholder="e.g. running a local model in our school lab"
                       disabled={status === 'submitting'}

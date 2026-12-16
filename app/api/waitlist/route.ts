@@ -8,7 +8,7 @@ const MAX_BODY_BYTES = 16 * 1024
 const HONEYPOT_FIELD = 'website'
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function json(body: unknown, status: number) {
+function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status })
 }
 

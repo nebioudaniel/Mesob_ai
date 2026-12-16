@@ -15,7 +15,8 @@ export function CursorSpotlight({
   const [pos, setPos] = useState({ x: 0, y: 0 })
 
   const handleMove = useCallback(
-    (e: MouseEvent) => setPos({ x: e.clientX, y: e.clientY }),
+    (e: React.MouseEvent<HTMLDivElement>) =>
+      setPos({ x: e.clientX, y: e.clientY }),
     []
   )
 
