@@ -53,43 +53,78 @@ export function WaitlistForm() {
   }, [])
 
   return (
-    <section id="waitlist" className="section section--tight">
-      <div className="container">
-        <div className="lg:grid lg:grid-cols-2 lg:gap-14 items-start">
-          <div className="lg:w-1/2">
-            <span className="section-label block mb-1">06</span>
-            <h2 className="heading-2 mb-4">Join the waitlist</h2>
-            <p className="lead mb-8">
-              Early access is starting small. We will email you when you can
-              install the agent. No spam, and you can unsubscribe anytime.
-            </p>
+    <section id="waitlist" className="section border-t border-border">
+      <div className="shell">
+        <header
+          className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          data-reveal
+        >
+          <div>
+            <span className="eyebrow">
+              <span className="h-px w-8 bg-accent" aria-hidden="true" />
+              06 / Access
+            </span>
+            <h2 className="display mt-5 text-[clamp(3rem,8vw,7rem)]">
+              Join the waitlist
+            </h2>
           </div>
-          <div className="lg:w-1/2">
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+            Early access is starting small. We will email you when the agent is
+            ready to install.
+          </p>
+        </header>
+
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="display text-[clamp(2rem,4.2vw,3.5rem)] leading-[0.95]">
+              Local first.
+              <br />
+              <span className="text-muted-foreground/60">No cloud required.</span>
+            </p>
+            <ul className="mono mt-8 space-y-3 text-[0.72rem] uppercase tracking-[0.18em] text-muted-foreground">
+              <li className="flex items-center gap-3">
+                <span className="dot" aria-hidden="true" />
+                No spam
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="dot" aria-hidden="true" />
+                Unsubscribe anytime
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="dot" aria-hidden="true" />
+                No tracking cookies
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7" data-reveal>
             <form
               onSubmit={handleSubmit}
-              className="space-y-6"
+              className="space-y-6 border border-border p-6 md:p-9"
               noValidate
             >
               {status === 'error' && error && (
                 <div
                   role="alert"
-                  className="rounded-md border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
+                  className="border border-destructive/50 bg-destructive/5 p-4 font-mono text-[0.75rem] leading-relaxed text-destructive"
                 >
                   {error}
                 </div>
               )}
               {status === 'success' && (
-                <div
-                  className="rounded-md border border-accent/30 bg-accent/5 p-4 text-sm text-accent-foreground"
-                >
+                <div className="border border-accent/50 bg-accent/5 p-4 font-mono text-[0.75rem] leading-relaxed text-accent">
                   Thank you — you are on the waitlist. We will be in touch.
                 </div>
               )}
+
               {(status === 'idle' || status === 'submitting') && (
                 <>
-                  <div className="space-y-1">
+                  <div>
                     <label htmlFor="email" className="label">
-                      Email address <span className="text-accent">*</span>
+                      Email address{' '}
+                      <span className="text-accent" aria-hidden="true">
+                        *
+                      </span>
                     </label>
                     <input
                       id="email"
@@ -102,44 +137,54 @@ export function WaitlistForm() {
                       disabled={status === 'submitting'}
                     />
                   </div>
-                  <div className="space-y-1">
+
+                  <div>
                     <label htmlFor="purpose" className="label">
-                      What would you use it for?
+                      What would you use it for?{' '}
+                      <span className="normal-case tracking-normal text-muted-foreground/70">
+                        (optional)
+                      </span>
                     </label>
                     <textarea
                       id="purpose"
                       name="purpose"
                       rows={3}
-                      className="input"
+                      className="input resize-none"
                       placeholder="e.g. running a local model in our school lab"
                       disabled={status === 'submitting'}
                     ></textarea>
                   </div>
-                  <div className="space-y-1">
-                    <label htmlFor="consent" className="flex items-start gap-3 cursor-pointer select-none">
+
+                  <div>
+                    <label
+                      htmlFor="consent"
+                      className="flex cursor-pointer select-none items-start gap-3"
+                    >
                       <input
                         id="consent"
                         name="consent"
                         type="checkbox"
                         required
-                        className="rounded border-white/20 bg-card text-accent focus:ring-accent"
+                        className="mt-1 h-4 w-4 shrink-0 rounded-none border border-input accent-accent"
                         disabled={status === 'submitting'}
                       />
-                      <span className="text-base leading-relaxed">
+                      <span className="text-[0.82rem] leading-relaxed text-muted-foreground">
                         I agree to be contacted about Mesob AI. No spam,
                         unsubscribe anytime.
                       </span>
                     </label>
                   </div>
+
                   <button
                     type="submit"
-                    className="btn btn-accent w-full disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn btn-accent w-full disabled:cursor-not-allowed disabled:opacity-60"
                     disabled={status === 'submitting'}
                   >
                     {status === 'submitting' ? 'Submitting…' : 'Join the waitlist'}
                   </button>
                 </>
               )}
+
               {/* Honeypot field: left empty by humans, filled by bots. */}
               <div style={{ display: 'none' }}>
                 <label htmlFor="website" className="sr-only">

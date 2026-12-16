@@ -23,23 +23,46 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="section section--tight border-t border-white/5" id="faq">
-      <div className="container">
-        <span className="section-label block mb-1">05</span>
-        <h2 className="heading-2 mb-8">FAQ</h2>
-        <div className="space-y-2">
+    <section id="faq" className="section border-t border-border">
+      <div className="shell">
+        <header
+          className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          data-reveal
+        >
+          <div>
+            <span className="eyebrow">
+              <span className="h-px w-8 bg-accent" aria-hidden="true" />
+              05 / Questions
+            </span>
+            <h2 className="display mt-5 text-[clamp(3rem,8vw,7rem)]">FAQ</h2>
+          </div>
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+            Straight answers. Nothing measured yet is promised.
+          </p>
+        </header>
+
+        <div className="border-t border-border" data-reveal>
           {faqs.map(({ q, a }, i) => (
-            <details key={i} className="card">
-              <summary className="list-none flex items-center justify-between cursor-pointer text-lg font-semibold select-none">
-                {q}
+            <details key={q} className="faq-item group border-b border-border">
+              <summary className="flex cursor-pointer select-none items-center justify-between gap-6 py-6">
+                <span className="flex items-baseline gap-5 md:gap-8">
+                  <span className="mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-lg font-medium leading-snug transition-colors duration-300 group-hover:text-accent md:text-2xl">
+                    {q}
+                  </span>
+                </span>
                 <span
-                  className="text-muted-foreground/50 transition-transform"
-                  style={{ transform: 'rotate(0deg)' }}
+                  className="faq-mark shrink-0 font-mono text-xl font-light text-muted-foreground"
+                  aria-hidden="true"
                 >
-                  ▾
+                  +
                 </span>
               </summary>
-              <p className="text-base text-muted-foreground mt-4">{a}</p>
+              <p className="mono max-w-2xl pb-8 pl-0 text-[0.8rem] leading-relaxed text-muted-foreground md:pl-16">
+                {a}
+              </p>
             </details>
           ))}
         </div>
