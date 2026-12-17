@@ -57,12 +57,12 @@ export default function RootLayout({
                 const key = 'mesob-theme';
                 const saved = localStorage.getItem(key);
                 const root = document.documentElement;
-                if (saved === 'light' || saved === 'dark') {
-                  root.classList.remove('light', 'dark');
-                  root.classList.add(saved);
-                } else if (!saved && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                if (saved === 'light') {
                   root.classList.remove('dark');
                   root.classList.add('light');
+                } else {
+                  root.classList.remove('light');
+                  root.classList.add('dark');
                 }
               })();
             `,

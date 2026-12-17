@@ -18,17 +18,14 @@ export function ThemeToggle() {
       | 'dark'
       | null
 
-    if (saved === 'light' || saved === 'dark') {
-      setTheme(saved)
-      root.classList.remove('light', 'dark')
-      root.classList.add(saved)
-    } else if (
-      !saved &&
-      window.matchMedia('(prefers-color-scheme: light)').matches
-    ) {
+    if (saved === 'light') {
       setTheme('light')
       root.classList.remove('dark')
       root.classList.add('light')
+    } else {
+      setTheme('dark')
+      root.classList.remove('light')
+      root.classList.add('dark')
     }
   }, [])
 
