@@ -28,7 +28,7 @@ export function ProblemSection() {
     <section id="problem" className="section border-t border-border">
       <div className="shell">
         <header
-          className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           data-reveal
         >
           <div>
@@ -40,7 +40,7 @@ export function ProblemSection() {
               The problem
             </h2>
           </div>
-          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground lg:text-right">
             AI should not require a data center or a credit card. The gap is
             memory, not interest.
           </p>

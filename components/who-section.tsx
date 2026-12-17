@@ -29,7 +29,7 @@ export function WhoSection() {
     <section id="who" className="section border-t border-border">
       <div className="shell">
         <header
-          className="mb-16 flex flex-col gap-8 md:mb-24 md:flex-row md:items-end md:justify-between"
+          className="mb-16 flex flex-col gap-8 md:mb-24 lg:flex-row lg:items-end lg:justify-between"
           data-reveal
         >
           <div>
@@ -41,7 +41,7 @@ export function WhoSection() {
               Who it is for
             </h2>
           </div>
-          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground lg:text-right">
             Anyone with more computers than memory. If you have a few machines
             on the same network, you already have the hardware.
           </p>
@@ -62,7 +62,7 @@ export function WhoSection() {
                 <span className="mono mb-4 text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
                   {String(i + 1).padStart(2, '0')} / Audience
                 </span>
-                <h3 className="display max-w-5xl text-[clamp(2.4rem,7vw,6.5rem)] leading-[0.92]">
+                <h3 className="display w-full max-w-5xl text-[clamp(2.4rem,7vw,6.5rem)] leading-[0.92]">
                   {item.lead}{' '}
                   <HighlightText>{item.highlight}</HighlightText>
                 </h3>

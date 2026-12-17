@@ -11,7 +11,7 @@ export function Hero() {
     >
       {/* Vertical edge label */}
       <div
-        className="pointer-events-none absolute left-8 top-1/2 hidden -translate-y-1/2 md:block"
+        className="pointer-events-none absolute left-8 top-1/2 hidden -translate-y-1/2 xl:block"
         aria-hidden="true"
       >
         <span

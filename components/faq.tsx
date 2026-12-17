@@ -26,7 +26,7 @@ export function FAQ() {
     <section id="faq" className="section border-t border-border">
       <div className="shell">
         <header
-          className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           data-reveal
         >
           <div>
@@ -36,7 +36,7 @@ export function FAQ() {
             </span>
             <h2 className="display mt-5 text-[clamp(3rem,8vw,7rem)]">FAQ</h2>
           </div>
-          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground lg:text-right">
             Straight answers. Nothing measured yet is promised.
           </p>
         </header>

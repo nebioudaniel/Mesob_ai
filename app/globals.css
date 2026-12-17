@@ -87,7 +87,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
     max-width: 100vw;
@@ -174,6 +173,13 @@
 
     .hl::before {
       transform: scaleX(1) !important;
+    }
+  }
+
+  /* Keep anchored sections clear of the sticky mobile bar. */
+  @media (max-width: 767px) {
+    section[id] {
+      scroll-margin-top: 3.5rem;
     }
   }
 }

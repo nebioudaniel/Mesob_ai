@@ -56,7 +56,7 @@ export function WaitlistForm() {
     <section id="waitlist" className="section border-t border-border">
       <div className="shell">
         <header
-          className="mb-14 flex flex-col gap-8 md:flex-row md:items-end md:justify-between"
+          className="mb-14 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           data-reveal
         >
           <div>
@@ -68,7 +68,7 @@ export function WaitlistForm() {
               Join the waitlist
             </h2>
           </div>
-          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground md:text-right">
+          <p className="mono max-w-xs text-[0.78rem] leading-relaxed text-muted-foreground lg:text-right">
             Early access is starting small. We will email you when the agent is
             ready to install.
           </p>
