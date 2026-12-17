@@ -21,21 +21,28 @@ testimonials. Nothing here overstates what the software does.
 
 ## Brand
 
-- **Colors:** black & green (#22c55e accent), defined as CSS variables in one
-  place: `app/globals.css` (`:root` for dark mode, `.light` for white mode).
-- **Dark / white mode:** toggle in the header; choice is saved in
-  `localStorage` and persists across reloads. Falls back to system preference.
+- **Colors:** black & green (`142 71% 45%` accent), defined as CSS variables
+  in one place: `app/globals.css` (`:root` for dark mode, `.light` for white
+  mode).
+- **Dark / white mode:** dark by default. Toggle lives at the bottom of the
+  side rail (and in the mobile top bar); the choice is saved in `localStorage`
+  and persists across reloads.
+- **Typography:** Bebas Neue (display), IBM Plex Sans (body), IBM Plex Mono
+  (labels), loaded with `next/font/google` in `app/layout.tsx`.
 - **Logo:** `public/brand/logo.png` is the real brand mark you provided.
 - **Favicon:** `public/favicon.svg` is a placeholder "M" mark. Replace it when
   you have the real mark.
 
 ## Design direction
 
-Premium editorial aesthetic for an AI research & engineering organization:
-oversized hero typography, minimal navigation, subtle technical grid
-background, thin borders, generous whitespace, monospace section labels and
-numbering, smooth transitions. No excessive gradients, glowing effects, or
-decorative animations.
+Editorial monochrome + green, inspired by a minimalist dark agency template:
+fixed technical grid and film grain, a left rail with section dots, a
+full-screen hero with a CSS split-flap wordmark, oversized Bebas Neue section
+headings, mono eyebrows numbered `01`–`06`, hairline-bordered panels, a bento
+grid for "Works today", alternating huge "Who it is for" statements with a
+green highlight sweep, and scroll-reveal / scramble / flap motion in plain CSS
+and small React effects — no animation library and nothing copied from the
+template's code or assets.
 
 ## How to run
 
@@ -51,15 +58,15 @@ npm run export-waitlist   # print waitlist emails as CSV (local only)
 
 ## How to change colors
 
-Open `app/globals.css` and edit the `:root` CSS variables. There is one
-accent color (`--accent`, violet by default); everything else is dark.
-Tailwind derives `border`, `ring`, `accent`, etc. from these variables via
-`tailwind.config.js`.
+Open `app/globals.css` and edit the `:root` (dark) and `.light` CSS
+variables. There is one accent color (`--accent`, green by default);
+everything else is monochrome. Tailwind derives `border`, `ring`, `accent`,
+etc. from these variables via `tailwind.config.js`.
 
 ## Where the logo goes
 
-Real mark: `public/brand/logo.svg`. Until you add it, `components/logo.tsx`
-renders a text wordmark clearly marked as a placeholder.
+Real mark: `public/brand/logo.png` (the file you provided). It is used in the
+side rail, mobile top bar, footer and privacy page via `next/image`.
 
 ## Waitlist
 
@@ -117,5 +124,6 @@ Implementation decisions are documented under
 | task-003 | Landing page sections |
 | task-004 | Waitlist API, store interface, rate limiter, export script |
 | task-005 | Testing, build, lint and live verification |
+| task-006 | Editorial redesign from the reference zip: split-flap hero, rail, bento grid |
 
 See `docs/with-tasks-explained/README.md` for links and the full index.
